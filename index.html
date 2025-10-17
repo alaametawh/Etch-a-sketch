@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            user-select: none;
+        }
+        body {height: 100vh; display: flex; flex-direction:column ; align-items: center; justify-content: center; background-color: #faa307;}
+        .container {
+            display: flex;
+            flex-wrap: wrap;
+            width: 600px;
+            height: 600px;
+            border: 3px solid;
+            background-color: white;
+        }
+        .box {
+            width: 37.5px;
+            height: 37.5px;
+        }
+        button {
+            font-size: 20px;
+            color:goldenrod;
+            font-weight: bold;
+            border: 3px solid black;
+            margin: 10px;
+            padding: 15px;
+            border-radius: 15px;
+        }
+        button:hover {background-color: yellow; color: black;}
+    </style>
+</head>
+<body>
+    <button class="reset">Change Grid</button>
+    <div class="container"></div>
+    <div class="options">
+        <button id="clear">Clear Board</button>
+        <button id="colorfull">Random Color</button>
+        <button id="normal">Black Color</button>
+    </div>
+    <script>
+        let gridDia = 16
+        let color = "black"
+        let IsDown = false
+        const container = document.querySelector(".container")
+        const btn = document.querySelector(".reset")
+        const colorfull = document.querySelector("#colorfull")
+        const clear = document.querySelector("#clear")
+        const normal = document.querySelector("#normal")
+        btn.addEventListener("click", () => {
+            gridDia = prompt("Enter diagram Dimention (1-100): ")
+            while(true)
+            if (!(0 <gridDia && gridDia < 101) || isNaN(gridDia)) {alert("Invalid Input, Try again");
+                gridDia = prompt("Enter diagram Dimention (1-100): ")
+            } else {break}
+            container.innerHTML = ""
+            for(let i = 0;i<(gridDia*gridDia);i++) {
+                const box= document.createElement("div")
+                box.style.width = `calc(600px / ${gridDia})`
+                box.style.height = `calc(600px / ${gridDia})`
+                box.classList.add("box")
+                container.appendChild(box)
+            }
+            const boxs = document.querySelectorAll("div.box")
+            boxs.forEach( box => { 
+            box.addEventListener("mouseenter", (e) => {if (IsDown){e.target.style.backgroundColor = color}})}
+        )})
+        
+
+        for(let i = 0;i<(gridDia*gridDia);i++) {
+                const box= document.createElement("div")
+                box.classList.add("box")
+                container.appendChild(box)
+            }
+        document.addEventListener("mouseup", () => IsDown = false)
+        document.addEventListener("mousedown", () => IsDown = true)
+        const boxs = document.querySelectorAll("div.box")
+        boxs.forEach( box => { 
+            box.addEventListener("mouseenter", (e) => {if (IsDown){e.target.style.backgroundColor = color}})})
+        colorfull.addEventListener("click", () => color = `rgb(${Math.floor(Math.random() * 256)},${Math.floor(Math.random() * 256)},${Math.floor(Math.random() * 256)})`)
+        clear.addEventListener("click", () => document.querySelectorAll("div.box").forEach(box => box.style.backgroundColor = "white"))
+        normal.addEventListener("click", () => color = "black")
+    </script>
+</body>
+</html>
